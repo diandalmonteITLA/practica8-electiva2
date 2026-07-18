@@ -1,0 +1,33 @@
+- name: Configuracion y aprovisionamiento automatizado de servidores
+  hosts: nodos
+  become: true  # Ejecutar las tareas con privilegios sudo
+
+  tasks:
+    - name: Actualizar la cache de paquetes de APT
+      apt:
+        update_cache: yes
+
+    - name: Crear el usuario 'itla'
+      user:
+        name: itla
+        state: present
+        shell: /bin/bash
+
+    - name: Crear el directorio '/app'
+      file:
+        path: /app
+        state: directory
+        mode: '0755'
+
+    - name: Crear el archivo 'hola.txt' dentro de /app
+      copy:
+        dest: /app/hola.txt
+        content: "Hola mundo desde Ansible!\n"
+        mode: '0644'
+
+    - name: Instalar htop y cowsay
+      apt:
+        name:
+          - htop
+          - cowsay
+        state: present

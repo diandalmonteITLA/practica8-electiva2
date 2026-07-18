@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  nodo1:
+    build: .
+    container_name: nodo1
+    ports:
+      - "2201:22"
+
+  nodo2:
+    build: .
+    container_name: nodo2
+    ports:
+      - "2202:22"
+
+  nodo3:
+    build: .
+    container_name: nodo3
+    ports:
+      - "2203:22"
+
+  nodo4:
+    build: .
+    container_name: nodo4
+    ports:
+      - "2204:22"
+
+  nodo5:
+    build: .
+    container_name: nodo5
+    ports:
+      - "2205:22"
